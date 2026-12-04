@@ -1,7 +1,28 @@
+## Novidades da v1.0 · Iris Explode
+
+Primeira versão do **Iris Explode**, fork do RESET EXPLODE com a identidade da família Iris (a mesma do Iris Vault e do Iris RGB).
+
+**Nome e visual novos**
+- O app passa a se chamar **IRIS EXPLODE**, e as categorias viram IRIS JOGOS, IRIS BENCH, IRIS FERRAMENTAS, IRIS MAKER etc.
+- Logo nova (íris iridescente) e paleta Iris nos modos escuro e claro: índigo profundo, lilás, ciano e rosa.
+- Botões principais e barras com o degradê do logo; overlay, avisos e relatório HTML com as mesmas cores.
+- Fonte **Inter** embutida no app (a mesma do Iris Vault), fácil de ler em tamanhos pequenos.
+- As configurações antigas (`%AppData%\ResetExplode`) são levadas automaticamente para `%AppData%\IrisExplode` na primeira abertura.
+
+**Instalar apps**
+- Novos na lista: Firefox, Riot Client (com League of Legends), Claude, Visual Studio Code, NVIDIA App, ArtCraft Launcher,
+  Iris RGB, Spotify, Obsidian, Parsec, Git, PowerToys e KeePassXC.
+- ArtCraft Launcher e Iris RGB vêm da última release oficial do GitHub e só são instalados se o SHA-256 bater com o publicado.
+- Detecta também apps instalados pela Microsoft Store (ex.: Claude e Spotify).
+
+**Iluminação RGB → Iris RGB**
+- O controle de iluminação (Corsair iCUE, OpenRGB e Razer Chroma) saiu deste app e passou para o **Iris RGB**.
+  A página Iluminação RGB instala ou abre o Iris RGB.
+
 ## Novidades da v0.17
 
 **Correções e melhorias pedidas pela comunidade**
-- **Clock da CPU (#13):** a Visão Geral, o overlay e o RESET BENCH agora mostram o clock dos núcleos que estão trabalhando
+- **Clock da CPU (#13):** a Visão Geral, o overlay e o IRIS BENCH agora mostram o clock dos núcleos que estão trabalhando
   (carga a partir de 10%), como o Gerenciador de Tarefas, em vez da média de todos os núcleos, que caía por causa dos parados.
 - **Stress test (#7):** o registro agora é redimensionável (arraste a divisória entre o gráfico e o registro) e mostra CPU, GPU e RAM da máquina.
 - **Sistema (#7):** a data de instalação do Windows aparece em Sistema operacional, e Placa-mãe e BIOS ganhou o bloco
@@ -9,25 +30,25 @@
 - **Discos (#7):** novo teste de **setores defeituosos**, só leitura (modo rápido de 10% ou completo), com cancelamento.
 - **Janela maximizada (#7):** não fica mais atrás da barra de tarefas, em qualquer lado da tela.
 - **Segurança (#5):** `SECURITY.md` com canal privado para relatar vulnerabilidades, e `SHA256SUMS.txt` em cada release.
-- **Windows 32 bits (#6):** as releases trazem também `ResetExplode-x86.exe` (experimental: sensores de CPU, ray tracing e
-  iluminação Corsair podem não estar disponíveis em 32 bits).
+- **Windows 32 bits (#6):** as releases trazem também `IrisExplode-x86.exe` (experimental: sensores de CPU, ray tracing e
+  alguns recursos podem não estar disponíveis em 32 bits).
 
 ## Novidades da v0.16
 
-**Nova página · RESET FERRAMENTAS › Inicialização**
+**Nova página · IRIS FERRAMENTAS › Inicialização**
 - Lista os programas que abrem junto com o Windows: chaves Run do registro (usuário, todos os usuários, 32 e 64 bits)
   e pastas Inicializar, com descrição, fabricante e aviso quando o arquivo do programa não existe mais.
 - Interruptor para ativar/desativar, igual ao Gerenciador de Tarefas: a entrada continua lá e pode ser religada.
 - Botão **REMOVER** com confirmação; o programa continua instalado e tudo pode ser desfeito em **Restaurar removidos**.
 
-**Nova página · RESET FERRAMENTAS › Instalar apps**
+**Nova página · IRIS FERRAMENTAS › Instalar apps**
 - Os essenciais depois de formatar o PC: Steam, Google Chrome, Discord, Lightshot, 7-Zip, WinRAR e VLC.
 - Instala pelo winget (instalador de pacotes da Microsoft que já vem no Windows): versão oficial mais recente,
   sem janelas, um app de cada vez, com o resultado de cada um na lista.
 - Mostra o que já está instalado; se o winget ainda não existir (PC recém-formatado), um botão abre a Microsoft Store
   para atualizar o "Instalador de Aplicativo".
 
-**Nova categoria · RESET MAKER** (Arduino, ESP32 e conversores USB-serial)
+**Nova categoria · IRIS MAKER** (Arduino, ESP32 e conversores USB-serial)
 - **Portas COM**: a limpeza de dispositivos fantasmas e de números COM presos saiu de Otimização e ganhou página própria.
 - **Drivers seriais**: diagnóstico das placas com CH340/CH341, CP2102/CP210x, FTDI, Prolific PL2303 e Arduino
   (sem driver, código 10, código 43, FTDI falsificado travado em PID 0000), com a orientação de cada caso.
@@ -53,7 +74,7 @@
   ocupado, temperatura, clock médio, clock máximo, consumo); RAM (GB, %); nome do jogo e hora. Atalhos SÓ FPS, PADRÃO e TUDO.
 - Cada componente vira uma linha só com os itens escolhidos; a escolha fica salva e vale na hora.
 
-**RESET JOGOS**
+**IRIS JOGOS**
 - Novo atalho em Extras: **-allow_third_party_software** (CS2), que libera captura de jogo do OBS, ReShade e overlays
   bloqueados pelo modo confiável; o aviso sobre o Fator de Confiança aparece ao passar o mouse.
 

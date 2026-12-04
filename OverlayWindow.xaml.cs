@@ -4,7 +4,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace ResetExplode;
+namespace IrisExplode;
 
 /// <summary>
 /// OSD sobre o jogo (estilo RTSS/Afterburner): janela transparente, sempre no topo, que ignora cliques
@@ -69,7 +69,7 @@ public partial class OverlayWindow : Window
         SetWindowPos(_hwnd, HWND_TOPMOST, x, y, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
     }
 
-    /// <summary>Segue o monitor da janela ativa, a não ser que seja do próprio RESET EXPLODE.</summary>
+    /// <summary>Segue o monitor da janela ativa, a não ser que seja do próprio IRIS EXPLODE.</summary>
     private void TrackGame(IntPtr fg)
     {
         if (fg == IntPtr.Zero) return;
@@ -130,7 +130,7 @@ public partial class OverlayWindow : Window
         if (ft == null || ft.Count < 2) return;
 
         double max = Math.Max(ft.Max(), ft.Average() * 2); // escala que mostra picos sem achatar o normal
-        var line = new Polyline { Stroke = Brushes.White, StrokeThickness = 1 };
+        var line = new Polyline { Stroke = new SolidColorBrush(Color.FromRgb(0xB7, 0xA4, 0xFF)), StrokeThickness = 1 };
         double step = w / (ft.Count - 1);
         for (int i = 0; i < ft.Count; i++)
             line.Points.Add(new Point(i * step, h - 1 - (h - 2) * Math.Min(1, ft[i] / max)));

@@ -2,7 +2,7 @@
 using System.Text;
 using System.Text.Json;
 
-namespace ResetExplode;
+namespace IrisExplode;
 
 public sealed record ReportNode(string Name, string? Value, List<ReportNode>? Children);
 public sealed record ReportSensor(string Hardware, string Category, string Name, string Value, string Min, string Max);
@@ -83,11 +83,11 @@ public static class ReportBuilder
     {
         var sb = new StringBuilder(64 * 1024);
         sb.Append("<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">");
-        sb.Append($"<title>RESET EXPLODE · Relatório · {E(d.Machine)}</title><style>{Css}</style></head><body><div class=\"wrap\">");
+        sb.Append($"<title>IRIS EXPLODE · Relatório · {E(d.Machine)}</title><style>{Css}</style></head><body><div class=\"wrap\">");
 
         sb.Append("<header>");
         if (!string.IsNullOrEmpty(d.LogoBase64)) sb.Append($"<img class=\"logo\" alt=\"\" src=\"data:image/png;base64,{d.LogoBase64}\">");
-        sb.Append($"<div><h1>RESET EXPLODE</h1><p class=\"sub\">Relatório de hardware · {E(d.Machine)} · {d.Date:dd/MM/yyyy HH:mm}");
+        sb.Append($"<div><h1>IRIS EXPLODE</h1><p class=\"sub\">Relatório de hardware · {E(d.Machine)} · {d.Date:dd/MM/yyyy HH:mm}");
         if (d.AppVersion.Length > 0) sb.Append($" · v{E(d.AppVersion)}");
         sb.Append("</p></div></header>");
         sb.Append("<p class=\"note\">Números de série foram omitidos deste relatório.</p>");
@@ -133,7 +133,7 @@ public static class ReportBuilder
             sb.Append("</table></div></section>");
         }
 
-        sb.Append("<footer>Gerado pelo RESET EXPLODE. Dados lidos do Windows, do driver da placa de vídeo e dos sensores da placa-mãe; podem variar conforme o hardware.</footer>");
+        sb.Append("<footer>Gerado pelo IRIS EXPLODE. Dados lidos do Windows, do driver da placa de vídeo e dos sensores da placa-mãe; podem variar conforme o hardware.</footer>");
         sb.Append("</div></body></html>");
         return sb.ToString();
     }
@@ -156,9 +156,9 @@ public static class ReportBuilder
     }
 
     private const string Css = @"
-:root{--bg:#fff;--fg:#111;--muted:#666;--line:#e3e3e3;--card:#fafafa;--ok:#111;--badbg:#111;--badfg:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#f2f2f2;--muted:#8c8c8c;--line:#222;--card:#0c0c0c;--ok:#f2f2f2;--badbg:#f2f2f2;--badfg:#000}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 'Segoe UI',system-ui,sans-serif}
+:root{--bg:#f6f4ff;--fg:#1b1636;--muted:#514d6d;--line:#dbd8ea;--card:#faf9ff;--ok:#1b1636;--badbg:#6a55d8;--badfg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0a17;--fg:#f3f1ff;--muted:#9d98c4;--line:#25213f;--card:#181530;--ok:#f3f1ff;--badbg:#a08cf5;--badfg:#14122a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:32px 20px 60px}
 header{display:flex;gap:16px;align-items:center;margin-bottom:6px}.logo{width:44px;height:44px}
 h1{margin:0;font-size:26px;letter-spacing:.5px}h2{margin:34px 0 12px;font-size:17px;letter-spacing:.4px}h3{margin:0 0 8px;font-size:14px}
@@ -168,7 +168,7 @@ h1{margin:0;font-size:26px;letter-spacing:.5px}h2{margin:34px 0 12px;font-size:1
 .badge{font-size:11px;font-weight:600;letter-spacing:.6px;padding:3px 10px;border-radius:3px;border:1px solid var(--ok);color:var(--ok)}
 .badge.bad,.badge.na{background:var(--badbg);color:var(--badfg);border-color:var(--badbg)}.badge.na{opacity:.6}
 table{width:100%;border-collapse:collapse}td,th{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
-th{color:var(--muted);font-weight:600;font-size:12px}.k{color:var(--muted);width:38%}.num{font-family:Consolas,monospace;text-align:right;white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:12px}.k{color:var(--muted);width:38%}.num{font-family:'Cascadia Mono',Consolas,monospace;text-align:right;white-space:nowrap}
 .grp{font-weight:600;padding-top:12px}.inner{padding:0 0 0 14px;border-bottom:0}.nested td{font-size:13px}
 footer{margin-top:40px;color:var(--muted);font-size:12px}
 @media print{body{background:#fff;color:#000}.card{break-inside:avoid}}
