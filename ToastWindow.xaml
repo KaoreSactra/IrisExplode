@@ -4,22 +4,22 @@
         Title="IRIS EXPLODE aviso" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize" Focusable="False"
         SizeToContent="WidthAndHeight" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" Opacity="0">
-    <Border Background="#F2121026" BorderBrush="#55B7A4FF" BorderThickness="1" CornerRadius="14" Padding="16,12" Width="340">
+    <Border Background="#F2100E26" BorderBrush="#66B79AD9" BorderThickness="1" CornerRadius="14" Padding="16,12" Width="340">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Border Width="34" Height="34" Background="#B7A4FF" CornerRadius="10" VerticalAlignment="Top" Margin="0,2,14,0">
+            <Border Width="34" Height="34" Background="#B79AD9" CornerRadius="10" VerticalAlignment="Top" Margin="0,2,14,0">
                 <TextBlock x:Name="TIcon" Text="&#xE88E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17"
-                           Foreground="#14122A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                           Foreground="#100E26" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <StackPanel Grid.Column="1">
-                <TextBlock x:Name="TTitle" Foreground="#F3F1FF" FontFamily="{StaticResource UiFont}" FontSize="13.5"
+                <TextBlock x:Name="TTitle" Foreground="#F5F1FB" FontFamily="{StaticResource UiFont}" FontSize="13.5"
                            FontWeight="SemiBold" TextWrapping="Wrap"/>
-                <TextBlock x:Name="TText" Foreground="#B4AFD8" FontFamily="{StaticResource UiFont}" FontSize="12"
+                <TextBlock x:Name="TText" Foreground="#BFB6D6" FontFamily="{StaticResource UiFont}" FontSize="12"
                            TextWrapping="Wrap" Margin="0,3,0,0"/>
-                <TextBlock Text="IRIS EXPLODE" Foreground="#7D78A8" FontSize="9.5" FontWeight="Bold" Margin="0,6,0,0"/>
+                <TextBlock Text="IRIS EXPLODE" Foreground="#948CB4" FontSize="9.5" FontWeight="Bold" Margin="0,6,0,0"/>
             </StackPanel>
         </Grid>
     </Border>

@@ -124,7 +124,7 @@ public partial class MainWindow : Window
         {
             bool max = WindowState == WindowState.Maximized;
             Root.Margin = new Thickness(0); // MaximizeHook limita a janela à área útil: não há mais sobra de 7 px
-            BtnMax.Content = max ? "" : "";
+            IcoMax.Kind = max ? "restore" : "max";
         };
         Closed += (_, _) =>
         {

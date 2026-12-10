@@ -13,31 +13,34 @@ public static class ThemeManager
 
     private static readonly (object Key, string Dark, string Light)[] Palette =
     {
-        // Paleta Iris (mesma família do Iris Vault)
-        ("Bg", "#0B0A17", "#F6F4FF"),
-        ("Panel", "#121026", "#EEECF8"),
-        ("Card", "#181530", "#FAF9FF"),
-        ("Hover", "#231F42", "#E6E2F6"),
-        ("Line", "#25213F", "#DBD8EA"),
-        ("LineStrong", "#433E6B", "#A9A5C2"),
-        ("Fg", "#F3F1FF", "#1B1636"),
-        ("Muted", "#9D98C4", "#514D6D"),
-        ("Faint", "#5D5888", "#706C8C"),
-        ("Ink", "#0B0A17", "#FFFFFF"),
-        ("ThumbBrush", "#2F2A55", "#CBC7DE"),
-        ("ThumbHover", "#5D5888", "#9794AD"),
-        ("ThumbDrag", "#8A73EA", "#6A55D8"),
-        ("Accent", "#A08CF5", "#6A55D8"),
-        ("AccentCyan", "#7DE3FF", "#1C9CC4"),
-        ("AccentPink", "#FF9FD6", "#D2468F"),
-        ("OnAccent", "#14122A", "#FFFFFF"),
-        ("NavActive", "#2A2452", "#E4DCFF"),
-        (SystemColors.ControlBrushKey, "#0B0A17", "#F6F4FF"),
-        (SystemColors.HighlightBrushKey, "#231F42", "#E6E2F6"),
-        (SystemColors.InactiveSelectionHighlightBrushKey, "#231F42", "#E6E2F6"),
+        // Paleta "luar violeta" (o menu lateral é sempre noturno: cores fixas em MainWindow.xaml)
+        ("Bg", "#17142F", "#FBF9FD"),
+        ("Panel", "#1C1938", "#F1EDF8"),
+        ("Card", "#211D42", "#FFFFFF"),
+        ("Hover", "#2F2958", "#E6DCF2"),
+        ("Line", "#3B3466", "#D9CFE8"),
+        ("LineStrong", "#5A5290", "#A796C6"),
+        ("Fg", "#F5F1FB", "#211A3A"),
+        ("Muted", "#BFB6D6", "#5D5675"),
+        ("Faint", "#948CB4", "#6F688A"),
+        ("Ink", "#17142F", "#FFFFFF"),
+        ("ThumbBrush", "#3B3466", "#D9CFE8"),
+        ("ThumbHover", "#6A45A0", "#B79AD9"),
+        ("ThumbDrag", "#B79AD9", "#6A45A0"),
+        ("Accent", "#B79AD9", "#6A45A0"),
+        ("AccentCyan", "#C7A252", "#9A7A2E"),
+        ("AccentPink", "#F4D9D6", "#A8607A"),
+        ("OnAccent", "#100E26", "#FFFFFF"),
+        ("NavActive", "#2F2958", "#E6DCF2"),
+        ("Title", "#E6DCF2", "#3D2466"),
+        ("PrimaryBg", "#F5F1FB", "#6A45A0"),
+        ("PrimaryFg", "#3D2466", "#FFFFFF"),
+        ("Selected", "#6A45A0", "#3D2466"),
+        ("OnSelected", "#FFFFFF", "#FFFFFF"),
+        (SystemColors.ControlBrushKey, "#17142F", "#FBF9FD"),
+        (SystemColors.HighlightBrushKey, "#2F2958", "#E6DCF2"),
+        (SystemColors.InactiveSelectionHighlightBrushKey, "#2F2958", "#E6DCF2"),
     };
-
-    private static Color Hex(string h) => (Color)ColorConverter.ConvertFromString(h);
 
     public static void Apply(bool light)
     {
@@ -50,18 +53,5 @@ public static class ThemeManager
             brush.Freeze();
             res[key] = brush; // o XAML usa DynamicResource: trocar o pincel atualiza todos os controles na hora
         }
-
-        // Fundo da janela: brilho lilás saindo do canto superior esquerdo
-        var glow = new RadialGradientBrush
-        {
-            Center = new Point(0.08, 0), GradientOrigin = new Point(0.08, 0), RadiusX = 0.9, RadiusY = 1.1,
-            GradientStops =
-            {
-                new GradientStop(Hex(light ? "#E7E0FF" : "#221A4A"), 0),
-                new GradientStop(Hex(light ? "#F6F4FF" : "#0B0A17"), 1),
-            },
-        };
-        glow.Freeze();
-        res["BgGlow"] = glow;
     }
 }

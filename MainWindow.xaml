@@ -4,7 +4,7 @@
         xmlns:local="clr-namespace:IrisExplode"
         Title="IRIS EXPLODE" Icon="Assets/app.ico" Width="1320" Height="840" MinWidth="1120" MinHeight="660"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
-        Background="{DynamicResource BgGlow}" Foreground="{DynamicResource Fg}"
+        Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}"
         FontFamily="{StaticResource UiFont}" FontSize="13"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
 
@@ -87,7 +87,7 @@
                 <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource Mono}" HorizontalAlignment="Right"
                            TextTrimming="CharacterEllipsis"/>
                 <Grid Grid.Row="1" Grid.ColumnSpan="2" Height="4" Margin="0,6,0,0" Background="{DynamicResource Line}">
-                    <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                    <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                         <Border.RenderTransform>
                             <ScaleTransform ScaleX="{Binding Fraction}"/>
                         </Border.RenderTransform>
@@ -114,32 +114,76 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition x:Name="SideCol" Width="256"/>
+                <ColumnDefinition x:Name="SideCol" Width="264"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- ===== Barra de título (marca + página atual + botões da janela) ===== -->
-            <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Margin="30,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
-                <Image x:Name="TitleLogo" Source="Assets/logo.png" Width="22" Height="22" Margin="0,0,12,0" VerticalAlignment="Center"
-                       RenderOptions.BitmapScalingMode="HighQuality"/>
-                <TextBlock Text="IRIS" FontFamily="{StaticResource Display}" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center"/>
-                <TextBlock Text=" EXPLODE" FontFamily="{StaticResource Display}" FontWeight="Light" FontSize="13.5" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
-                <TextBlock x:Name="TitlePage" Foreground="{DynamicResource Faint}" FontSize="13" Margin="16,0,0,0" VerticalAlignment="Center"/>
-            </StackPanel>
+            <!-- ===== Barra de título (página atual + botões da janela) ===== -->
+            <TextBlock x:Name="TitlePage" Grid.Column="1" Foreground="{DynamicResource Faint}" FontSize="12" Margin="36,0,0,0"
+                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
                         WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button x:Name="BtnTheme" Style="{StaticResource CaptionButton}" Content="&#xE706;" Click="Theme_Click" ToolTip="Modo claro"/>
-                <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Min_Click" ToolTip="Minimizar"/>
-                <Button x:Name="BtnMax" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="Max_Click" ToolTip="Maximizar"/>
-                <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="Close_Click" ToolTip="Fechar"/>
+                <Button x:Name="BtnTheme" Style="{StaticResource CaptionButton}" Click="Theme_Click" ToolTip="Modo claro">
+                    <local:IrisIcon x:Name="IcoTheme" Kind="sun" Width="14" Height="14"/>
+                </Button>
+                <Button Style="{StaticResource CaptionButton}" Click="Min_Click" ToolTip="Minimizar">
+                    <local:IrisIcon Kind="min" Width="14" Height="14"/>
+                </Button>
+                <Button x:Name="BtnMax" Style="{StaticResource CaptionButton}" Click="Max_Click" ToolTip="Maximizar">
+                    <local:IrisIcon x:Name="IcoMax" Kind="max" Width="14" Height="14"/>
+                </Button>
+                <Button Style="{StaticResource CloseButton}" Click="Close_Click" ToolTip="Fechar">
+                    <local:IrisIcon Kind="close" Width="14" Height="14"/>
+                </Button>
             </StackPanel>
 
-            <!-- ===== Menu lateral por categorias (painel arredondado, sempre visível) ===== -->
-            <Border x:Name="Sidebar" Grid.Row="1" Margin="14,0,0,14" Background="{DynamicResource Panel}"
-                    BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="20">
-                <DockPanel>
+            <!-- ===== Coluna noturna: marca, menu por categorias e leitura ao vivo, separada pelo arco de luar ===== -->
+            <Border x:Name="Sidebar" Grid.RowSpan="2" TextElement.Foreground="#F5F1FB">
+                <Border.Resources>
+                    <!-- A coluna é noturna nos dois modos -->
+                    <SolidColorBrush x:Key="Fg" Color="#F5F1FB"/>
+                    <SolidColorBrush x:Key="Muted" Color="#BFB6D6"/>
+                    <SolidColorBrush x:Key="Faint" Color="#9C93BC"/>
+                    <SolidColorBrush x:Key="Hover" Color="#33B79AD9"/>
+                    <SolidColorBrush x:Key="Line" Color="#59B79AD9"/>
+                    <SolidColorBrush x:Key="Card" Color="#401D2150"/>
+                    <SolidColorBrush x:Key="Accent" Color="#B79AD9"/>
+                    <SolidColorBrush x:Key="PrimaryBg" Color="#F5F1FB"/>
+                    <SolidColorBrush x:Key="PrimaryFg" Color="#3D2466"/>
+                    <SolidColorBrush x:Key="ThumbBrush" Color="#6A45A0"/>
+                </Border.Resources>
+                <Grid>
+                    <Image Stretch="Fill" IsHitTestVisible="False">
+                        <Image.Source>
+                            <DrawingImage>
+                                <DrawingImage.Drawing>
+                                    <DrawingGroup>
+                                        <GeometryDrawing Geometry="M0 0H232C250 200 258 460 246 660C240 760 228 840 208 900H0Z">
+                                            <GeometryDrawing.Brush>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0.5,1">
+                                                    <GradientStop Color="#1D2150" Offset="0"/>
+                                                    <GradientStop Color="#100E26" Offset="0.55"/>
+                                                    <GradientStop Color="#3D2466" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </GeometryDrawing.Brush>
+                                        </GeometryDrawing>
+                                        <GeometryDrawing Brush="#B79AD9" Geometry="M232 0C250 200 258 460 246 660C240 760 228 840 208 900H219C241 834 254 756 259 660C269 458 262 196 243 0Z"/>
+                                        <GeometryDrawing Brush="#E6DCF2" Geometry="M243 0C262 196 269 458 259 660C254 756 241 834 219 900H226C249 834 262 757 266 661C276 458 270 196 252 0Z"/>
+                                    </DrawingGroup>
+                                </DrawingImage.Drawing>
+                            </DrawingImage>
+                        </Image.Source>
+                    </Image>
+                    <Path Data="M7 0Q8 6 14 7Q8 8 7 14Q6 8 0 7Q6 6 7 0Z" Fill="#F5F1FB" HorizontalAlignment="Right" VerticalAlignment="Top"
+                          Margin="0,16,50,0" IsHitTestVisible="False"/>
+                <DockPanel Margin="0,0,34,0">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="18,14,0,12">
+                        <Image Source="Assets/logo.png" Width="32" Height="32" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Text="Iris Explode" FontFamily="{StaticResource Display}" FontSize="19" VerticalAlignment="Center"/>
+                    </StackPanel>
+
                     <!-- Rodapé: aviso de sensores + leitura ao vivo compacta -->
-                    <StackPanel DockPanel.Dock="Bottom" Margin="16,6,16,16">
+                    <StackPanel DockPanel.Dock="Bottom" Margin="12,6,4,14">
                         <Border x:Name="CpuSensorWarn" Visibility="Collapsed" BorderBrush="{DynamicResource Accent}" BorderThickness="1"
                                 CornerRadius="12" Padding="12,10" Margin="0,0,0,12">
                             <StackPanel>
@@ -179,7 +223,7 @@
                         <StackPanel Margin="0,0,0,10">
                             <RadioButton x:Name="NavDash" Style="{StaticResource NavItem}" Tag="PageDash" Checked="Nav_Checked" IsChecked="True">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE80F;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="dash" Margin="0,0,10,0"/>
                                     <TextBlock Text="Visão geral" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
@@ -187,37 +231,37 @@
                             <StackPanel x:Name="GrpExplodeItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpExplode, Converter={StaticResource BoolVis}}">
                             <RadioButton x:Name="NavSystem" Style="{StaticResource NavItem}" Tag="PageSystem" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE7F8;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="system" Margin="0,0,10,0"/>
                                     <TextBlock Text="Sistema" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavSensors" Style="{StaticResource NavItem}" Tag="PageSensors" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="sensors" Margin="0,0,10,0"/>
                                     <TextBlock Text="Sensores" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavGpu" Style="{StaticResource NavItem}" Tag="PageGpu" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="gpu" Margin="0,0,10,0"/>
                                     <TextBlock Text="Placa de vídeo" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavDisks" Style="{StaticResource NavItem}" Tag="PageDisks" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xEDA2;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="disks" Margin="0,0,10,0"/>
                                     <TextBlock Text="Discos" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavEnergy" Style="{StaticResource NavItem}" Tag="PageEnergy" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE7E8;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="energy" Margin="0,0,10,0"/>
                                     <TextBlock Text="Energia" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavNet" Style="{StaticResource NavItem}" Tag="PageNet" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE839;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="net" Margin="0,0,10,0"/>
                                     <TextBlock Text="Rede" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
@@ -226,25 +270,25 @@
                             <StackPanel x:Name="GrpGamesItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpGames, Converter={StaticResource BoolVis}}">
                             <RadioButton x:Name="NavLauncher" Style="{StaticResource NavItem}" Tag="PageLauncher" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE8F1;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="library" Margin="0,0,10,0"/>
                                     <TextBlock Text="Biblioteca" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavGames" Style="{StaticResource NavItem}" Tag="PageGames" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xEC49;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="fps" Margin="0,0,10,0"/>
                                     <TextBlock Text="FPS estimado" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavBottleneck" Style="{StaticResource NavItem}" Tag="PageBottleneck" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE9D2;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="bottleneck" Margin="0,0,10,0"/>
                                     <TextBlock Text="Gargalo" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavOverlay" Style="{StaticResource NavItem}" Tag="PageOverlay" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE81E;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="overlay" Margin="0,0,10,0"/>
                                     <TextBlock Text="Overlay" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
@@ -253,19 +297,19 @@
                             <StackPanel x:Name="GrpPerfItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpPerf, Converter={StaticResource BoolVis}}">
                             <RadioButton x:Name="NavBench" Style="{StaticResource NavItem}" Tag="PageBench" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="bench" Margin="0,0,10,0"/>
                                     <TextBlock Text="Benchmark" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavStress" Style="{StaticResource NavItem}" Tag="PageStress" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="stress" Margin="0,0,10,0"/>
                                     <TextBlock Text="Stress test" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavOc" Style="{StaticResource NavItem}" Tag="PageOc" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xEC4A;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="oc" Margin="0,0,10,0"/>
                                     <TextBlock Text="Overclock" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
@@ -274,31 +318,31 @@
                             <StackPanel x:Name="GrpToolsItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpTools, Converter={StaticResource BoolVis}}">
                             <RadioButton x:Name="NavOptimize" Style="{StaticResource NavItem}" Tag="PageOptimize" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE9F3;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="optimize" Margin="0,0,10,0"/>
                                     <TextBlock Text="Otimização" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavStartup" Style="{StaticResource NavItem}" Tag="PageStartup" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE823;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="startup" Margin="0,0,10,0"/>
                                     <TextBlock Text="Inicialização" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}" Tag="PageApps" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE719;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="apps" Margin="0,0,10,0"/>
                                     <TextBlock Text="Instalar apps" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavDriver" Style="{StaticResource NavItem}" Tag="PageDriver" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="drivers" Margin="0,0,10,0"/>
                                     <TextBlock Text="Drivers" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavInteg" Style="{StaticResource NavItem}" Tag="PageInteg" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE790;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="rgb" Margin="0,0,10,0"/>
                                     <TextBlock Text="Iluminação RGB" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
@@ -307,13 +351,13 @@
                             <StackPanel x:Name="GrpMakerItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpMaker, Converter={StaticResource BoolVis}}">
                             <RadioButton x:Name="NavMakerPorts" Style="{StaticResource NavItem}" Tag="PageMakerPorts" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE88E;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="ports" Margin="0,0,10,0"/>
                                     <TextBlock Text="Portas COM" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavMakerDrv" Style="{StaticResource NavItem}" Tag="PageMakerDrv" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE950;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <local:IrisIcon Kind="serial" Margin="0,0,10,0"/>
                                     <TextBlock Text="Drivers seriais" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
@@ -321,6 +365,7 @@
                         </StackPanel>
                     </ScrollViewer>
                 </DockPanel>
+                </Grid>
             </Border>
 
             <!-- ===== Conteúdo ===== -->
@@ -344,7 +389,7 @@
                                         <StackPanel>
                                             <TextBlock x:Name="DashChartLabel" Text="CPU · TEMPERATURA" Style="{StaticResource Label}" Margin="0,0,0,4"/>
                                             <TextBlock x:Name="DashChartDelta" Foreground="{DynamicResource Muted}" FontSize="12"/>
-                                            <TextBlock x:Name="DashChartValue" Text="—" Style="{StaticResource Hero}" FontFamily="{StaticResource Mono}" Margin="0,6,0,0"/>
+                                            <TextBlock x:Name="DashChartValue" Text="—" Style="{StaticResource Hero}" Margin="0,6,0,0"/>
                                         </StackPanel>
                                         <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6">
                                             <TextBlock Text="GPU" Style="{StaticResource Label}" HorizontalAlignment="Right" Margin="0,0,0,2"/>
@@ -374,6 +419,8 @@
                                 </StackPanel>
                             </Border>
 
+                            <Path Style="{StaticResource Clasp}"/>
+
                             <!-- Desempenho (como o "Total Balance" da referência) -->
                             <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="22,20">
                                 <DockPanel>
@@ -382,7 +429,7 @@
                                     <StackPanel>
                                         <TextBlock Text="DESEMPENHO · IRIS BENCH" Style="{StaticResource Label}" Margin="0,0,0,4"/>
                                         <Grid>
-                                            <TextBlock x:Name="DashScore" Text="—" Style="{StaticResource Hero}" FontFamily="{StaticResource Mono}"/>
+                                            <TextBlock x:Name="DashScore" Text="—" Style="{StaticResource Hero}"/>
                                             <TextBlock x:Name="DashScoreDelta" Foreground="{DynamicResource Muted}" FontSize="12"
                                                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                         </Grid>
@@ -455,8 +502,10 @@
                                                     <TextBlock Grid.Column="2" Text="{Binding Load}" FontFamily="{StaticResource Mono}" VerticalAlignment="Center"/>
                                                     <TextBlock Grid.Column="3" Text="{Binding Clock}" FontFamily="{StaticResource Mono}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
                                                     <TextBlock Grid.Column="4" Text="{Binding Power}" FontFamily="{StaticResource Mono}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
-                                                    <Button Grid.Column="5" Style="{StaticResource CaptionButton}" Width="30" Height="30" Content="&#xE72A;"
-                                                            HorizontalAlignment="Right" Tag="{Binding Target}" Click="DashGo_Click" ToolTip="Abrir detalhes"/>
+                                                    <Button Grid.Column="5" Style="{StaticResource CaptionButton}" Width="30" Height="30" 
+                                                            HorizontalAlignment="Right" Tag="{Binding Target}" Click="DashGo_Click" ToolTip="Abrir detalhes">
+                                                        <local:IrisIcon Kind="go" Width="14" Height="14"/>
+                                                    </Button>
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>
@@ -479,7 +528,7 @@
                             <Border Style="{StaticResource CardBorder}" Padding="22,20">
                                 <StackPanel>
                                     <TextBlock Text="MEMÓRIA E DISCO" Style="{StaticResource Label}" Margin="0,0,0,4"/>
-                                    <TextBlock x:Name="DashMemHero" Text="—" Style="{StaticResource Hero}" FontFamily="{StaticResource Mono}" FontSize="28"/>
+                                    <TextBlock x:Name="DashMemHero" Text="—" Style="{StaticResource Hero}" FontSize="28"/>
                                     <TextBlock x:Name="DashMemSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,8"/>
                                     <Canvas x:Name="DashRings" Width="190" Height="190" HorizontalAlignment="Center" Margin="0,4,0,8"/>
                                     <ItemsControl x:Name="DashRingLegend">
@@ -514,8 +563,8 @@
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <Border Width="34" Height="34" CornerRadius="17" Background="{StaticResource AccentGrad}" Margin="0,0,12,0">
-                                                            <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="14" Foreground="{StaticResource OnGrad}"
+                                                        <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource NavActive}" Margin="0,0,12,0">
+                                                            <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="14" Foreground="{DynamicResource Title}"
                                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
                                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -765,7 +814,7 @@
                                     HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnNetTest_Click"/>
                         </Grid>
                         <Grid Height="3" Margin="0,0,0,8" Background="{DynamicResource Line}">
-                            <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                            <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                 <Border.RenderTransform><ScaleTransform x:Name="NetProgress" ScaleX="0"/></Border.RenderTransform>
                             </Border>
                         </Grid>
@@ -790,7 +839,7 @@
                                     HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnDrvScan_Click"/>
                         </Grid>
                         <Grid Height="3" Margin="0,0,0,8" Background="{DynamicResource Line}">
-                            <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                            <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                 <Border.RenderTransform><ScaleTransform x:Name="DrvProgress" ScaleX="0"/></Border.RenderTransform>
                             </Border>
                         </Grid>
@@ -1290,7 +1339,7 @@
                                             </Grid>
                                             <!-- Barra: escala até 240 FPS -->
                                             <Grid Height="3" Margin="0,8,0,8" Background="{DynamicResource Line}">
-                                                <Border Background="{StaticResource AccentGrad}" CornerRadius="2" HorizontalAlignment="Stretch" RenderTransformOrigin="0,0.5">
+                                                <Border Background="{DynamicResource Accent}" CornerRadius="2" HorizontalAlignment="Stretch" RenderTransformOrigin="0,0.5">
                                                     <Border.RenderTransform>
                                                         <ScaleTransform ScaleX="{Binding Bar}"/>
                                                     </Border.RenderTransform>
@@ -1530,7 +1579,7 @@
                                     </Viewbox>
                                 </Border>
                                 <Grid Height="3" Margin="0,12,0,8" Background="{DynamicResource Line}">
-                                    <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                    <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                         <Border.RenderTransform>
                                             <ScaleTransform x:Name="BenchProgress" ScaleX="0"/>
                                         </Border.RenderTransform>
@@ -1639,7 +1688,7 @@
                                     </StackPanel>
                                 </Grid>
                                 <Grid Height="3" Margin="0,14,0,8" Background="{DynamicResource Line}">
-                                    <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                    <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                         <Border.RenderTransform><ScaleTransform x:Name="GbProgress" ScaleX="0"/></Border.RenderTransform>
                                     </Border>
                                 </Grid>
@@ -1709,7 +1758,7 @@
                                             </StackPanel>
                                         </Grid>
                                         <Grid Height="3" Margin="0,14,0,8" Background="{DynamicResource Line}">
-                                            <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                            <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                                 <Border.RenderTransform><ScaleTransform x:Name="RtProgress" ScaleX="0"/></Border.RenderTransform>
                                             </Border>
                                         </Grid>
@@ -1797,7 +1846,7 @@
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                                 <Grid Height="3" Margin="0,12,0,8" Background="{DynamicResource Line}">
-                                    <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                    <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                         <Border.RenderTransform><ScaleTransform x:Name="SimProgress" ScaleX="0"/></Border.RenderTransform>
                                     </Border>
                                 </Grid>
@@ -1866,7 +1915,7 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                                 <Grid Height="3" Margin="0,16,0,8" Background="{DynamicResource Line}">
-                                    <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                    <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                         <Border.RenderTransform><ScaleTransform x:Name="MemProgress" ScaleX="0"/></Border.RenderTransform>
                                     </Border>
                                 </Grid>
@@ -1921,7 +1970,7 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                                 <Grid Height="3" Margin="0,16,0,8" Background="{DynamicResource Line}">
-                                    <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                    <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                         <Border.RenderTransform><ScaleTransform x:Name="DiskProgress" ScaleX="0"/></Border.RenderTransform>
                                     </Border>
                                 </Grid>
@@ -1993,7 +2042,7 @@
                                         <TextBlock x:Name="OptRamText" FontFamily="{StaticResource Mono}" HorizontalAlignment="Right"/>
                                     </Grid>
                                     <Grid Height="6" Background="{DynamicResource Line}" Margin="0,0,0,12">
-                                        <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                        <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                             <Border.RenderTransform>
                                                 <ScaleTransform x:Name="OptRamBar" ScaleX="0"/>
                                             </Border.RenderTransform>
@@ -2170,7 +2219,7 @@
                                     HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnAppsInstall_Click"/>
                         </Grid>
                         <Grid Height="3" Margin="0,0,0,8" Background="{DynamicResource Line}">
-                            <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                            <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                 <Border.RenderTransform><ScaleTransform x:Name="AppsProgress" ScaleX="0"/></Border.RenderTransform>
                             </Border>
                         </Grid>
@@ -2545,7 +2594,7 @@
                                         HorizontalAlignment="Left" Padding="24,10" Margin="0,14,0,0" Click="BtnOcCheck_Click"/>
 
                                 <Grid Height="4" Margin="0,12,0,8" Background="{DynamicResource Line}">
-                                    <Border Background="{StaticResource AccentGrad}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                    <Border Background="{DynamicResource Accent}" CornerRadius="2" RenderTransformOrigin="0,0.5">
                                         <Border.RenderTransform>
                                             <ScaleTransform x:Name="OcProgress" ScaleX="0"/>
                                         </Border.RenderTransform>

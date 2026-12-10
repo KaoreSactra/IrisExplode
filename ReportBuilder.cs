@@ -156,8 +156,8 @@ public static class ReportBuilder
     }
 
     private const string Css = @"
-:root{--bg:#f6f4ff;--fg:#1b1636;--muted:#514d6d;--line:#dbd8ea;--card:#faf9ff;--ok:#1b1636;--badbg:#6a55d8;--badfg:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0a17;--fg:#f3f1ff;--muted:#9d98c4;--line:#25213f;--card:#181530;--ok:#f3f1ff;--badbg:#a08cf5;--badfg:#14122a}}
+:root{--bg:#fbf9fd;--fg:#211a3a;--muted:#5d5675;--line:#d9cfe8;--card:#ffffff;--ok:#211a3a;--badbg:#6a45a0;--badfg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#17142f;--fg:#f5f1fb;--muted:#bfb6d6;--line:#3b3466;--card:#211d42;--ok:#f5f1fb;--badbg:#b79ad9;--badfg:#14122a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:32px 20px 60px}
 header{display:flex;gap:16px;align-items:center;margin-bottom:6px}.logo{width:44px;height:44px}
